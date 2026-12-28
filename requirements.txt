@@ -1,0 +1,7 @@
+torch>=2.3
+numpy>=1.26
+scipy>=1.11
+ijson>=3.2
+torchvision>=0.18
+scikit-image>=0.22
+tqdm

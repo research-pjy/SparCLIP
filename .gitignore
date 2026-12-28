@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pdf
+data/
+runs/
+*.pt
+*.mmap
+.env*
+*.npy
+*.npz
+*.pth
+*.ckpt
+*.pem
