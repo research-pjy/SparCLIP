@@ -17,7 +17,9 @@ def seed_worker(worker):
 
 
 def main(a):
-    sys.path.insert(0, str(a.tevi.resolve()))
+    # TEVI imports morphoMNIST as a top-level package from its MAD directory.
+    root = a.tevi.resolve()
+    sys.path[:0] = [str(root), str(root / "MAD")]
     from MAD.prepare import ImageCaptionDatasetCreator
 
     a.data.mkdir(parents=True, exist_ok=True)

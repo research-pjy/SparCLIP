@@ -1,4 +1,5 @@
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,9 +19,17 @@ class Pipeline(unittest.TestCase):
         from prepare import main
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
-            rows = [(torch.ones(28,28),3,"thinning-swelling-fracture-small")]*48
-            stub = SimpleNamespace(ImageCaptionDatasetCreator=lambda *a,**kw: rows)
-            with patch.dict("sys.modules", {"MAD.prepare": stub}):
+            mad = path / "MAD"
+            package = mad / "morphoMNIST" / "morphomnist"
+            package.mkdir(parents=True)
+            (package / "morpho.py").touch()
+            (mad / "prepare.py").write_text(
+                "from morphoMNIST.morphomnist import morpho\n"
+                "import torch\n"
+                "def ImageCaptionDatasetCreator(root, train):\n"
+                "    return [(torch.ones(28,28),3,'thinning-swelling-fracture-small')]*48\n"
+            )
+            with patch.object(sys, "path", sys.path.copy()), patch.dict(sys.modules):
                 main(SimpleNamespace(tevi=path, root=path, data=path, seed=0, workers=0, digits=1))
             for split in ("train","test"):
                 ds = MAD(path,split,0)
