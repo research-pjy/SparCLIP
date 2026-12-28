@@ -1,0 +1,6 @@
+{
+  "width": 256, "layers": 6, "dim": 18, "latents": 26, "k": 12,
+  "aux_k": 18, "dead_after": 10000, "recon": 1.0, "aux": 0.03125,
+  "epochs": 200, "warmup": 5, "batch": 128, "lr": 0.0005,
+  "post_lr": 0.01, "decay": 0.1, "seed": 0, "workers": 2, "limit": 0
+}
