@@ -14,6 +14,20 @@ from train import train, load
 
 
 class Pipeline(unittest.TestCase):
+    def test_generator_adapter(self):
+        from prepare import main
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            rows = [(torch.ones(28,28),3,"thinning-swelling-fracture-small")]*48
+            stub = SimpleNamespace(ImageCaptionDatasetCreator=lambda *a,**kw: rows)
+            with patch.dict("sys.modules", {"MAD.prepare": stub}):
+                main(SimpleNamespace(tevi=path, root=path, data=path, seed=0, workers=0, digits=1))
+            for split in ("train","test"):
+                ds = MAD(path,split,0)
+                self.assertEqual(len(ds),24)
+                self.assertEqual(ds[0][2][:5].tolist(),[3,12,14,16,18])
+                del ds  # release the Windows memory map before temporary directory cleanup
+
     def test_mad(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
